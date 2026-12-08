@@ -12,7 +12,7 @@ export default function Services() {
         <SectionHeader id="services-title" title={services.title} intro={services.subline} />
 
         <Reveal className="mt-14 md:mt-20">
-          <ServicesGrid cards={services.cards} />
+          <ServicesGrid cards={services.cards.filter((card) => !card.hidden)} />
         </Reveal>
 
         <Reveal as="ul" stagger={0.08} className="mt-14 grid grid-cols-1 border-t border-line md:mt-16 md:grid-cols-3">

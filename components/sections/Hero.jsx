@@ -118,9 +118,11 @@ export default function Hero() {
                   {hero.primaryCta.label}
                 </Button>
               </MagneticButton>
-              <Button href={navLinks().some((l) => l.id === "clients") ? hero.secondaryCta.href : "#services"} variant="text">
-                {hero.secondaryCta.label}
-              </Button>
+              {!hero.secondaryCta.hidden && (
+                <Button href={navLinks().some((l) => l.id === "clients") ? hero.secondaryCta.href : "#services"} variant="text">
+                  {hero.secondaryCta.label}
+                </Button>
+              )}
             </div>
 
             <ul className="intro-rise mt-10 flex flex-wrap gap-2" style={d(T.chips)}>

@@ -45,8 +45,6 @@
       "message": "Please tell us a little more (at least 10 characters).",
       "server": "Something went wrong. Please try again or email us directly.",
       "service": "Please choose what you need."
-    },
-    "replyNote": "We will reply within [1 business day].",
-    "privacy": "[Privacy note — to be confirmed under Nigeria's data protection law]"
+    }
   }
 }

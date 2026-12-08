@@ -6,6 +6,7 @@ const isDev = process.env.NODE_ENV === "development";
  * Client logos to render. Real logos always; placeholders only in development.
  */
 export function visibleLogos() {
+  if (site.clients.hidden) return [];
   return site.clients.logos.filter((l) => l.logo || isDev);
 }
 

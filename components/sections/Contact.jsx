@@ -62,8 +62,7 @@ export default function Contact() {
             </ol>
 
             <div className="mt-10 border-t border-line pt-7 lg:mt-auto">
-              <p className="text-[14px] text-mute">{c.form.replyNote}</p>
-              <ul className="mt-3 text-[15px] text-fg/85">
+              <ul className="text-[15px] text-fg/85">
                 <ContactLine icon={Mail} href={isPlaceholder(contact.email) ? null : `mailto:${contact.email}`}>
                   {contact.email}
                 </ContactLine>
@@ -74,7 +73,6 @@ export default function Contact() {
                 ))}
                 <ContactLine icon={MapPin}>{contact.location}</ContactLine>
               </ul>
-              <p className="mt-5 text-[12px] leading-relaxed text-mute">{c.form.privacy}</p>
             </div>
           </Reveal>
         </div>

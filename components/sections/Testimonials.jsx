@@ -6,7 +6,7 @@ import TestimonialCarousel from "./testimonials/TestimonialCarousel";
 
 export default function Testimonials() {
   const { testimonials, ui } = site;
-  if (!testimonials.items.length) return null;
+  if (testimonials.hidden || !testimonials.items.length) return null;
 
   return (
     <section aria-labelledby="testimonials-title" className="relative overflow-hidden bg-bg py-24 md:py-32 lg:py-40">

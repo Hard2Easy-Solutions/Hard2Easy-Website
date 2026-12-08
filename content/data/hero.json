@@ -1,5 +1,5 @@
 {
-  "_help": "The first screen. headline.lead is the white part; headline.accent is the green part with the hand-drawn underline. visual.screen is the fake dashboard inside the Sketch → Live slider (illustrative data only).",
+  "_help": "The first screen. headline.lead is the white part; headline.accent is the green part with the hand-drawn underline. Add 'hidden': true to a button to hide it without deleting it. visual.screen is the fake dashboard inside the Sketch → Live slider (illustrative data only).",
   "headline": {
     "lead": "We turn hard business problems into",
     "accent": "easy software."
@@ -10,6 +10,7 @@
     "href": "#contact"
   },
   "secondaryCta": {
+    "hidden": true,
     "label": "See Our Work",
     "href": "#clients"
   },

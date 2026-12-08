@@ -1,5 +1,5 @@
 {
-  "_help": "'What we do' cards. 'icon' must be one of: PenTool, LayoutDashboard, Workflow, AppWindow. 'items' are the bullet points shown when a card is opened. 'extras' are the three small boxes under the cards; a body can be plain text or a list of parts, where a part with 'href' becomes a link.",
+  "_help": "'What we do' cards. 'icon' must be one of: PenTool, LayoutDashboard, Workflow, AppWindow. 'items' are the bullet points shown when a card is opened. Add 'hidden': true to a card to hide it without deleting it (remove that line to show it again). 'extras' are the three small boxes under the cards; a body can be plain text or a list of parts, where a part with 'href' becomes a link.",
   "title": "What we do",
   "subline": "Everything you need to take an idea from sketch to live, in one team. Click a card to see what is inside.",
   "cards": [
@@ -11,7 +11,6 @@
         "Logo and brand identity",
         "Brand guidelines",
         "UI/UX design",
-        "Wireframes and clickable prototypes",
         "Design systems"
       ]
     },
@@ -29,6 +28,7 @@
       ]
     },
     {
+      "hidden": true,
       "icon": "Workflow",
       "title": "Digital Transformation and Automation",
       "description": "Move from paper and spreadsheets to online systems, and automate repetitive tasks so your team saves time.",

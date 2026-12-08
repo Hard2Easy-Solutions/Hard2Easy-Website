@@ -17,7 +17,7 @@ const DATA = path.join(ROOT, "content", "data");
 const PUBLIC = path.join(ROOT, "public");
 
 const str = z.string().min(1, "must not be empty");
-const link = z.object({ label: str, href: str });
+const link = z.object({ label: str, href: str, hidden: z.boolean().optional() });
 const imagePath = z.string().startsWith("/", 'must start with "/" (a path inside /public)');
 const image = z.object({ src: imagePath, width: z.number().int().positive(), height: z.number().int().positive() });
 
@@ -92,6 +92,7 @@ const schemas = {
           icon: z.enum(["PenTool", "LayoutDashboard", "Workflow", "AppWindow"], {
             message: "icon must be one of PenTool, LayoutDashboard, Workflow, AppWindow",
           }),
+          hidden: z.boolean().optional(),
           title: str,
           description: str,
           items: z.array(str).min(1),
@@ -106,12 +107,14 @@ const schemas = {
     ),
   }),
   "clients.json": z.object({
+    hidden: z.boolean().optional(),
     title: str,
     subline: str,
     placeholderLabel: str,
     logos: z.array(z.object({ name: str, logo: imagePath.nullable(), placeholder: z.string().optional() })),
   }),
   "testimonials.json": z.object({
+    hidden: z.boolean().optional(),
     title: str,
     items: z.array(z.object({ quote: str, name: str, role: str, company: str, photo: imagePath.nullable() })),
   }),
@@ -137,8 +140,6 @@ const schemas = {
       requiredNote: str,
       popup: z.object({ title: str, body: str, button: str, close: str }),
       errors: z.object({ name: str, email: str, phone: str, service: str, message: str, server: str }),
-      replyNote: str,
-      privacy: str,
     }),
   }),
   "footer.json": z.object({ blurb: str, links: z.array(link), legal: str, rcNumber: z.string(), wordmark: str }),

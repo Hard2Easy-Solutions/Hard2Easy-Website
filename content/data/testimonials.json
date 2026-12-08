@@ -1,5 +1,6 @@
 {
-  "_help": "Client quotes. Only publish real, approved quotes — never invented ones. Remove all items to hide the section. 'photo' is a path in /public (e.g. \"/testimonials/ada-obi.jpg\", square, at least 96×96) or null to show initials.",
+  "_help": "Client quotes. Only publish real, approved quotes — never invented ones. Remove all items, or add 'hidden': true, to hide the section. 'photo' is a path in /public (e.g. \"/testimonials/ada-obi.jpg\", square, at least 96×96) or null to show initials.",
+  "hidden": true,
   "title": "What our clients say",
   "items": [
     {
