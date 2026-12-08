@@ -7,6 +7,7 @@
 // ---------------------------------------------------------------------------
 
 import about from "./data/about.json";
+import blog from "./data/blog.json";
 import brand from "./data/brand.json";
 import clients from "./data/clients.json";
 import contactDetails from "./data/contact-details.json";
@@ -36,4 +37,5 @@ export const site = {
   about,
   contactSection,
   footer,
+  blog,
 };

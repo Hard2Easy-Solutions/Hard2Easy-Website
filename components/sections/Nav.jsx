@@ -10,12 +10,12 @@ import { EASE } from "@/components/ui/motion";
 import { scrollToTarget, useLenis } from "@/components/providers/SmoothScroll";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import SocialLinks from "@/components/ui/SocialLinks";
-import { isPlaceholder, navLinks, whatsappHref } from "@/content/derive";
+import { isPlaceholder, navLinks, pageHref, whatsappHref } from "@/content/derive";
 
 const NAV_LINKS = navLinks();
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export default function Nav() {
+export default function Nav({ current = "home" }) {
   const { nav: navContent, brand, ui, contact } = site;
   const nav = { ...navContent, links: NAV_LINKS };
   const lenis = useLenis();
@@ -117,7 +117,15 @@ export default function Nav() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  const onHome = current === "home";
+
+  // On the home page, "#section" links smooth-scroll. Anything else (another
+  // page, or a section link from another page) is a normal link.
   const go = (e, href) => {
+    if (!onHome || (typeof href === "string" && !href.startsWith("#"))) {
+      setOpen(false);
+      return;
+    }
     e.preventDefault();
     setOpen(false);
     // Wait a frame so Lenis is restarted before scrolling.
@@ -144,7 +152,7 @@ export default function Nav() {
       >
         <div className="mx-auto flex h-18 w-full max-w-site items-center justify-between px-5 md:px-8 lg:px-12">
           <a
-            href="#main"
+            href={onHome ? "#main" : "/"}
             onClick={(e) => go(e, 0)}
             className="-ml-1 flex min-h-11 items-center rounded-btn px-1"
             aria-label={`${brand.name} — ${ui.backToTop}`}
@@ -157,9 +165,9 @@ export default function Nav() {
               {nav.links.map((link) => (
                 <li key={link.id}>
                   <a
-                    href={link.href}
+                    href={pageHref(link.href, current)}
                     onClick={(e) => go(e, link.href)}
-                    aria-current={active === link.id ? "true" : undefined}
+                    aria-current={link.id === current ? "page" : active === link.id ? "true" : undefined}
                     className="group relative flex min-h-11 items-center px-3.5 text-[14px] text-fg/75 transition-colors duration-200 hover:text-fg aria-[current]:text-fg"
                   >
                     <span className="relative block overflow-hidden">
@@ -173,7 +181,7 @@ export default function Nav() {
                         {link.label}
                       </span>
                     </span>
-                    {active === link.id && (
+                    {(active === link.id || link.id === current) && (
                       <motion.span
                         layoutId="nav-dot"
                         aria-hidden="true"
@@ -190,7 +198,7 @@ export default function Nav() {
           <div className="flex items-center gap-1 md:gap-2">
             <ThemeToggle />
             <span className="hidden md:block">
-              <Button href={nav.cta.href} size="sm" onClick={(e) => go(e, nav.cta.href)}>
+              <Button href={pageHref(nav.cta.href, current)} size="sm" onClick={(e) => go(e, nav.cta.href)}>
                 {nav.cta.label}
               </Button>
             </span>
@@ -256,14 +264,14 @@ export default function Nav() {
 
               <ul className="mt-3 border-t border-line">
                 {nav.links.map((link, i) => {
-                  const isActive = active === link.id;
+                  const isActive = active === link.id || link.id === current;
                   return (
                     <li key={link.id} className="overflow-hidden border-b border-line">
                       <motion.a
                         data-menu-link
-                        href={link.href}
+                        href={pageHref(link.href, current)}
                         onClick={(e) => go(e, link.href)}
-                        aria-current={isActive ? "true" : undefined}
+                        aria-current={link.id === current ? "page" : isActive ? "true" : undefined}
                         initial={reduce ? false : { y: "100%" }}
                         animate={{ y: "0%" }}
                         exit={reduce ? undefined : { y: "-40%", opacity: 0, transition: { duration: 0.25 } }}
@@ -295,7 +303,7 @@ export default function Nav() {
                 transition={{ duration: 0.5, ease: EASE, delay: 0.5 }}
                 className="mt-auto pt-12"
               >
-                <Button href={nav.cta.href} arrow onClick={(e) => go(e, nav.cta.href)} className="w-full">
+                <Button href={pageHref(nav.cta.href, current)} arrow onClick={(e) => go(e, nav.cta.href)} className="w-full">
                   {nav.cta.label}
                 </Button>
 

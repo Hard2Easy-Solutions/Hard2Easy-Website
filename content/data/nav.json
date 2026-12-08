@@ -1,5 +1,5 @@
 {
-  "_help": "Top navigation links and the 'Start a Project' button. 'id' must match a section id on the page (services, clients, about, contact).",
+  "_help": "Top navigation links and the 'Start a Project' button. 'id' must match a section id on the page (services, clients, about, contact), or the id of a separate page whose href starts with / (e.g. blog → /blog).",
   "links": [
     {
       "label": "Services",
@@ -15,6 +15,11 @@
       "label": "About",
       "href": "#about",
       "id": "about"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog",
+      "id": "blog"
     },
     {
       "label": "Contact",

@@ -1,0 +1,25 @@
+{
+  "_help": "The /blog page. While the blog is being built it shows a 'coming soon' message. 'meta' is the browser tab title and the description Google shows for this page. 'topics' are the small chips under the message (leave the list empty to hide them).",
+  "meta": {
+    "title": "Blog | Hard2Easy Solutions",
+    "description": "Practical guides on websites, apps, business systems and automation for startups and growing businesses. Coming soon from Hard2Easy Solutions."
+  },
+  "eyebrow": "Blog",
+  "title": "Coming soon",
+  "intro": "We are writing practical guides on building websites, apps and business systems: what they cost, how long they take, and how to choose the right one for your business.",
+  "topics": [
+    "Websites and apps",
+    "Business systems",
+    "Product design",
+    "Startup tips"
+  ],
+  "note": "Have a question you want us to write about?",
+  "cta": {
+    "label": "Send Us a Message",
+    "href": "/#contact"
+  },
+  "back": {
+    "label": "Back to home",
+    "href": "/"
+  }
+}

@@ -40,7 +40,7 @@ const schemas = {
     social: z.object({ linkedin: str, x: str, instagram: str }),
   }),
   "nav.json": z.object({
-    links: z.array(z.object({ label: str, href: z.string().startsWith("#"), id: str })).min(1),
+    links: z.array(z.object({ label: str, href: z.string().regex(/^[#/]/, 'must start with "#" (a section) or "/" (a page)'), id: str })).min(1),
     cta: link,
   }),
   "hero.json": z.object({
@@ -141,6 +141,16 @@ const schemas = {
       popup: z.object({ title: str, body: str, button: str, close: str }),
       errors: z.object({ name: str, email: str, phone: str, service: str, message: str, server: str }),
     }),
+  }),
+  "blog.json": z.object({
+    meta: z.object({ title: str, description: str }),
+    eyebrow: str,
+    title: str,
+    intro: str,
+    topics: z.array(str),
+    note: str,
+    cta: link,
+    back: link,
   }),
   "footer.json": z.object({ blurb: str, links: z.array(link), legal: str, rcNumber: z.string(), wordmark: str }),
   "ui.json": z.object({

@@ -3,11 +3,11 @@ import { site } from "@/content/site";
 import Container from "@/components/ui/Container";
 import Logo from "@/components/ui/Logo";
 import Reveal from "@/components/ui/Reveal";
-import { isPlaceholder, navLinks, whatsappHref } from "@/content/derive";
+import { isPlaceholder, navLinks, pageHref, whatsappHref } from "@/content/derive";
 import SocialLinks from "@/components/ui/SocialLinks";
 import BackToTop from "./footer/BackToTop";
 
-export default function Footer() {
+export default function Footer({ current = "home" }) {
   const { footer, brand, contact, ui } = site;
   const links = footer.links.filter((l) => l.href !== "#clients" || navLinks().some((n) => n.id === "clients"));
 
@@ -24,7 +24,7 @@ export default function Footer() {
             <ul className="space-y-1">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="inline-flex min-h-11 items-center text-[15px] text-fg/80 transition-colors hover:text-fg">
+                  <a href={pageHref(l.href, current)} className="inline-flex min-h-11 items-center text-[15px] text-fg/80 transition-colors hover:text-fg">
                     {l.label}
                   </a>
                 </li>

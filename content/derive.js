@@ -21,6 +21,13 @@ export function navLinks() {
   return site.nav.links.filter((l) => l.id !== "clients" || hasClients);
 }
 
+/**
+ * Href for a link from the given page: "#section" links point back to the
+ * home page ("/#section") when we are not on it.
+ */
+export const pageHref = (href, current = "home") =>
+  current !== "home" && href.startsWith("#") ? `/${href}` : href;
+
 export const placeholderPattern = /^\[.*\]$/;
 
 /** True when a contact value is still a [placeholder]. */

@@ -56,10 +56,16 @@ export default function RootLayout({ children }) {
         >
           {site.ui.skipLink}
         </a>
-        <SmoothScroll>
-          <ScrollProgress />
-          {children}
-        </SmoothScroll>
+        {/* Own root for the site: browser extensions (e.g. screen recorders) inject
+            elements straight into <body>, which would otherwise sit among
+            React-rendered nodes and break hydration. display:contents keeps
+            layout identical to rendering into <body> directly. */}
+        <div id="site-root" className="contents">
+          <SmoothScroll>
+            <ScrollProgress />
+            {children}
+          </SmoothScroll>
+        </div>
       </body>
     </html>
   );
