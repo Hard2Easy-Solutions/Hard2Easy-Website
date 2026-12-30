@@ -10,14 +10,14 @@ import { visibleLogos } from "@/content/derive";
 
 function LogoItem({ item, label }) {
   if (item.logo) {
+    // Logo mark on a white tile (so dark marks read in both themes) + company name.
     return (
-      <Image
-        src={item.logo}
-        alt={item.name}
-        width={160}
-        height={56}
-        className="h-12 w-auto object-contain opacity-60 grayscale transition-[filter,opacity] duration-300 hover:opacity-100 hover:grayscale-0"
-      />
+      <div className="flex items-center gap-4">
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-btn bg-white p-2 shadow-[0_0_0_1px_var(--color-line)] md:size-16">
+          <Image src={item.logo} alt="" width={64} height={64} className="size-full object-contain" />
+        </span>
+        <span className="text-[15px] font-medium whitespace-nowrap text-fg/85 md:text-[16px]">{item.name}</span>
+      </div>
     );
   }
   // Development-only placeholder wordmark box.
@@ -41,20 +41,20 @@ export default function Clients() {
       </Container>
 
       <Reveal className="mt-14 md:mt-16">
-        {logos.length >= 5 ? (
+        {logos.length >= 3 ? (
           <>
             <div className="motion-reduce:hidden">
-              <Marquee duration={36}>
+              <Marquee duration={40}>
                 {/* repeat so one copy of the track is wider than a 1920px screen */}
                 {[...logos, ...logos].map((item, i) => (
-                  <div key={i} className="px-5 md:px-8">
+                  <div key={i} className="px-6 md:px-10">
                     <LogoItem item={item} label={clients.placeholderLabel} />
                   </div>
                 ))}
               </Marquee>
             </div>
             <Container className="hidden motion-reduce:block">
-              <ul className="flex flex-wrap justify-center gap-6">
+              <ul className="flex flex-wrap justify-center gap-x-10 gap-y-6">
                 {logos.map((item, i) => (
                   <li key={i}>
                     <LogoItem item={item} label={clients.placeholderLabel} />
