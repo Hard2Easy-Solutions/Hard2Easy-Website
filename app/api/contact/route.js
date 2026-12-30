@@ -7,10 +7,10 @@ import { contactSchema } from "@/lib/contact-schema";
 // (https://resend.com). Settings live in .env.local (never committed).
 // ---------------------------------------------------------------------------
 
-const DEFAULT_TO = "hard2easysolutions@gmail.com";
+const DEFAULT_TO = "enquiries@hard2easysolutions.com";
 // Resend's shared test sender. It only delivers to the email address that
-// owns the Resend account, so sign up to Resend with the inbox above — or
-// verify your own domain in Resend and set CONTACT_FROM_EMAIL.
+// owns the Resend account. To deliver to the inbox above, verify
+// hard2easysolutions.com in Resend and set CONTACT_FROM_EMAIL.
 const DEFAULT_FROM = "Hard2Easy Website <onboarding@resend.dev>";
 
 // Light abuse guard: max 5 submissions per IP every 10 minutes (per server
