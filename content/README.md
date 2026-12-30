@@ -99,6 +99,6 @@ Use `"photo": null` to show initials instead. Delete every item to hide the whol
 
 ## Things that are *not* in these files
 
-- **Where form messages are emailed** — `CONTACT_TO_EMAIL` in `.env.local`.
+- **Where form messages are emailed** — set `CONTACT_TO_EMAIL` in Netlify’s Functions scope for deployed sites and in `.env.local` for local email delivery. Separate multiple recipients with commas.
 - **Colours and fonts** — `app/globals.css` (design tokens at the top).
 - **How form emails are sent** — `app/api/contact/route.js` (uses Resend; needs `RESEND_API_KEY`).
