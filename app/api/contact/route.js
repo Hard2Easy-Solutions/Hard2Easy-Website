@@ -4,12 +4,11 @@ import { contactSchema } from "@/lib/contact-schema";
 // ---------------------------------------------------------------------------
 // Contact form → email.
 // Every valid submission is emailed to CONTACT_TO_EMAIL through Resend
-// (https://resend.com). Settings live in .env.local (never committed).
+// (https://resend.com). Configure the recipient in the server environment.
 // ---------------------------------------------------------------------------
 
-const DEFAULT_TO = "enquiries@hard2easysolutions.com";
 // Resend's shared test sender. It only delivers to the email address that
-// owns the Resend account. To deliver to the inbox above, verify
+// owns the Resend account. To deliver to the configured inbox, verify
 // hard2easysolutions.com in Resend and set CONTACT_FROM_EMAIL.
 const DEFAULT_FROM = "Hard2Easy Website <onboarding@resend.dev>";
 
@@ -93,6 +92,15 @@ export async function POST(request) {
     return Response.json({ ok: false, error: "Email is not configured." }, { status: 503 });
   }
 
+  const recipients = (process.env.CONTACT_TO_EMAIL ?? "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+  if (recipients.length === 0) {
+    console.error("[contact] CONTACT_TO_EMAIL is not set — cannot deliver contact form messages.");
+    return Response.json({ ok: false, error: "Email is not configured." }, { status: 503 });
+  }
+
   const { text, html } = buildEmail(data);
   const subject = `New enquiry from ${data.name} — ${data.service}`;
 
@@ -102,7 +110,7 @@ export async function POST(request) {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
-        to: (process.env.CONTACT_TO_EMAIL || DEFAULT_TO).split(",").map((s) => s.trim()),
+        to: recipients,
         reply_to: data.email,
         subject: subject.slice(0, 200),
         text,
